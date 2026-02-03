@@ -1,0 +1,8 @@
+{
+  "extends": "../mf-config/tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": "."
+  },
+  "include": ["src"],
+  "exclude": ["src/**/_tests_/**"]
+}

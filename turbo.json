@@ -1,0 +1,51 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": [
+    "package.json",
+    "packages/mf-config/tsconfig.base.json",
+    "packages/mf-config/vite.config.ts",
+    "packages/mf-config/eslint.config.js",
+    ".env",
+    ".env.*"
+  ],
+  "globalEnv": ["CI", "NODE_ENV"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"],
+      "outputLogs": "new-only"
+    },
+    "typecheck": {
+      "dependsOn": ["^typecheck"],
+      "inputs": ["src/**", "tsconfig.json", "**/tsconfig.json"],
+      "outputs": [],
+      "outputLogs": "new-only"
+    },
+    "lint": {
+      "inputs": ["src/**", "apps/**/src/**", "packages/**/src/**", "packages/mf-config/eslint.config.js"],
+      "outputs": [],
+      "outputLogs": "new-only"
+    },
+    "lint:fix": {
+      "outputs": [],
+      "outputLogs": "new-only"
+    },
+    "test": {
+      "inputs": [
+        "apps/**/src/**",
+        "packages/**/src/**",
+        "packages/mf-config/**",
+        "**/vite.config.ts",
+        "**/vitest.setup.ts",
+        "package.json",
+        "**/package.json"
+      ],
+      "outputs": [],
+      "outputLogs": "full"
+    },
+    "test:watch": {
+      "outputs": [],
+      "outputLogs": "new-only"
+    }
+  }
+}

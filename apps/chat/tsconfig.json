@@ -1,0 +1,9 @@
+{
+  "extends": "../../packages/mf-config/tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["vite/client", "@testing-library/jest-dom"],
+    "baseUrl": "."
+  },
+  "include": ["src", "eslint.config.js", "vite.config.ts"],
+  "exclude": ["src/**/_tests_/**"]
+}

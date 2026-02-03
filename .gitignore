@@ -1,0 +1,8 @@
+node_modules/
+dist/
+stats.html
+*.tsbuildinfo
+coverage/
+.turbo/
+.__mf__temp/
+.env

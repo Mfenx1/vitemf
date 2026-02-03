@@ -1,0 +1,44 @@
+{
+  "name": "mf",
+  "version": "1.0.0",
+  "workspaces": ["apps/*", "packages/*"],
+  "description": "vite + vite module federation + react + ts",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mfenx1/vitemf.git"
+  },
+  "type": "module",
+  "private": true,
+  "packageManager": "npm@11.6.2",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "predev": "npx kill-port 5001 5002 5003 5173 || exit 0",
+    "dev": "npx concurrently -k -n chat,news,home,host \"npm run dev --workspace=@repo/app-chat\" \"npm run dev --workspace=@repo/app-news\" \"npm run dev --workspace=@repo/app-home\" \"npm run dev --workspace=@repo/app-host\"",
+    "dev:host": "npm run dev --workspace=@repo/app-host",
+    "dev:chat": "npm run dev --workspace=@repo/app-chat",
+    "dev:news": "npm run dev --workspace=@repo/app-news",
+    "dev:home": "npm run dev --workspace=@repo/app-home",
+    "build": "turbo run build",
+    "build:mf": "turbo run build",
+    "preview:mf": "npx concurrently -k -n chat,news,home,host \"npm run preview --workspace=@repo/app-chat\" \"npm run preview --workspace=@repo/app-news\" \"npm run preview --workspace=@repo/app-home\" \"npm run preview --workspace=@repo/app-host\"",
+    "serve": "npm run build:mf && npm run preview:mf",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "lint:fix": "turbo run lint:fix",
+    "format": "prettier --write \"apps/**/src/**/*.{ts,tsx,css,json}\" \"packages/**/src/**/*.{ts,tsx,css,json}\" \"apps/**/*.json\" \"packages/**/*.json\"",
+    "format:check": "prettier --check \"apps/**/src/**/*.{ts,tsx,css,json}\" \"packages/**/src/**/*.{ts,tsx,css,json}\" \"apps/**/*.json\" \"packages/**/*.json\"",
+    "test": "turbo run test",
+    "test:watch": "turbo run test:watch",
+    "ci": "turbo run build typecheck lint test && npm run format:check"
+  },
+  "devDependencies": {
+    "concurrently": "9.1.0",
+    "prettier": "3.8.1",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "react-router-dom": "6.30.3",
+    "turbo": "2.3.0"
+  }
+}
